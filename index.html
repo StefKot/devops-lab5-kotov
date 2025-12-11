@@ -4,88 +4,161 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jenkins Project</title>
+    <title>Jenkins Project - Котов С.</title>
     <style>
-        /* Сброс стандартных отступов */
+        /* Общие настройки */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        /* Настройка фона и шрифта */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* Светлый, чистый градиент */
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             color: #333;
+            padding: 20px;
         }
 
-        /* Стили для карточки с контентом */
+        /* Карточка */
         .card {
             background-color: #ffffff;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            max-width: 600px;
-            width: 90%;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            max-width: 650px;
+            width: 100%;
             text-align: center;
-            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
-
-        /* Эффект при наведении на карточку */
-        .card:hover {
-            transform: translateY(-5px);
+        
+        /* Декоративная полоска сверху (как в Jenkins) */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #2980b9, #6dd5fa);
         }
 
         /* Заголовок */
         h3 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: #2c3e50;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
         }
 
-        /* Основной текст */
+        /* Новый элемент: Статус сборки */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border: 1px solid #c8e6c9;
+        }
+        
+        .status-badge span {
+            margin-right: 6px;
+        }
+
+        /* Текстовые блоки */
         p {
             font-size: 1.1rem;
-            line-height: 1.6;
+            line-height: 1.7;
             color: #555;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .intro {
+            text-align: center;
             margin-bottom: 30px;
         }
 
-        /* Подпись студента */
+        /* Подпись */
         .signature {
-            font-style: italic;
-            color: #7f8c8d;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
             font-size: 0.95rem;
+            color: #7f8c8d;
+            display: flex;
+            justify-content: space-between; /* Разносим имя и группу по краям */
+            align-items: center;
+            flex-wrap: wrap;
         }
 
-        .highlight {
-            color: #2980b9;
+        .student-name {
             font-weight: bold;
+            color: #2980b9;
+            font-size: 1.1rem;
         }
+
+        /* Новый элемент: Кнопка */
+        .btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            color: white;
+            border-color: #2980b9;
+        }
+
     </style>
 </head>
 <body>
 
     <div class="card">
-        <h3>Привет! 👋</h3>
+        <h3>Привет!</h3>
         
-        <p>
+        <!-- Новый элемент: Статус -->
+        <div class="status-badge">
+            <span>✅</span> Build #42 Successful
+        </div>
+
+        <p class="intro">
             Это мой первый проект в Jenkins. 
             Этот файл я закинул самостоятельно на сервер под управлением 
             nginx автоматически из Git-репозитория!
         </p>
 
+        <!-- Дополнительный абзац -->
+        <p>
+            Автоматизация развертывания — ключевой навык современного инженера. 
+            Теперь каждое изменение в коде мгновенно отображается на веб-сервере 
+            без ручного вмешательства.
+        </p>
+
         <div class="signature">
-            Студент группы БИСТ-22-ИТ-3 <br>
-            <span class="highlight">Котов Степан</span>
+            <div>Студент группы БИСТ-22-ИТ-3</div>
+            <div class="student-name">Котов Степан</div>
         </div>
+
+        <!-- Новый элемент: Кнопка -->
+        <a href="#" class="btn">Посмотреть лог изменений</a>
     </div>
 
 </body>

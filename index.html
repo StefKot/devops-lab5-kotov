@@ -17,11 +17,12 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            height: 100vh;
+            min-height: 100vh; /* Используем min-height для корректного отображения на мобильных */
             display: flex;
             justify-content: center;
             align-items: center;
             color: #333;
+            padding: 20px;
         }
 
         /* Стили для карточки с контентом */
@@ -31,7 +32,7 @@
             border-radius: 15px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             max-width: 600px;
-            width: 90%;
+            width: 100%;
             text-align: center;
             transition: transform 0.3s ease;
         }
@@ -45,7 +46,7 @@
         h3 {
             font-size: 2rem;
             color: #2c3e50;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
         }
 
         /* Основной текст */
@@ -53,7 +54,15 @@
             font-size: 1.1rem;
             line-height: 1.6;
             color: #555;
-            margin-bottom: 30px;
+            margin-bottom: 20px; /* Отступ между абзацами */
+            text-align: left; /* Текст внутри абзацев лучше читается слева, но можно вернуть center */
+            text-indent: 20px; /* Красная строка */
+        }
+        
+        /* Выравнивание первого приветственного слова по центру */
+        .intro-text {
+             text-align: center;
+             text-indent: 0;
         }
 
         /* Подпись студента */
@@ -61,8 +70,10 @@
             font-style: italic;
             color: #7f8c8d;
             border-top: 1px solid #eee;
-            padding-top: 15px;
+            padding-top: 20px;
+            margin-top: 30px;
             font-size: 0.95rem;
+            text-align: center;
         }
 
         .highlight {
@@ -76,10 +87,16 @@
     <div class="card">
         <h3>Привет! 👋</h3>
         
-        <p>
+        <p class="intro-text">
             Это мой первый проект в Jenkins. 
             Этот файл я закинул самостоятельно на сервер под управлением 
             nginx автоматически из Git-репозитория!
+        </p>
+
+        <!-- Новый абзац -->
+        <p>
+            Настройка процессов CI/CD (Continuous Integration и Continuous Delivery) позволяет значительно ускорить разработку, 
+            избежать рутинных задач и минимизировать ошибки при деплое кода на продакшн-сервер.
         </p>
 
         <div class="signature">
